@@ -872,6 +872,18 @@
 <p class="part__text">Barramento linear em cadeia (daisy chain), com derivações curtas, terminação de 120 Ω nas duas extremidades e resistores de polarização (pull-up e pull-down) para fixar o estado da linha em repouso. Topologias em estrela não são recomendadas por causarem reflexões.</p>
   </div>
 </div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-246"><span class="acc__title">Cabo e derivações (stubs)</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-246" hidden>
+<p class="part__text">O guia Modbus over Serial Line V1.02 pede par trançado com blindagem e impedância característica acima de 100 Ω (o mais comum é 120 Ω). A bitola AWG 24 basta para os dados; para chegar ao comprimento máximo, use AWG 26 ou mais grosso. Cabo Categoria 5 é aceito até 600 m.</p><p class="part__text">Cada derivação do tronco até o equipamento deve ter no máximo 20 m. Numa caixa de derivação com <em>n</em> saídas, cada uma fica limitada a 40 m ÷ <em>n</em>. Derivações longas funcionam como antena e geram reflexões, por isso a ligação recomendada é em cadeia (daisy chain).</p><p class="caption cmp-source">Fontes: [21], [30].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-247"><span class="acc__title">Pinagem (Modbus de 2 fios)</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-247" hidden>
+<div class="dt-wrap"><table class="dt dt--wide"><thead><tr><th scope="col">Sinal</th><th scope="col">RJ45</th><th scope="col">DB9</th><th scope="col">Borne</th><th scope="col">Obrigatório?</th></tr></thead><tbody><tr><th scope="row">D1 (B, linha não invertida)</th><td>4</td><td>5</td><td>B / D+</td><td>Sim</td></tr><tr><th scope="row">D0 (A, linha invertida)</th><td>5</td><td>9</td><td>A / D−</td><td>Sim</td></tr><tr><th scope="row">Common (referência / GND)</th><td>8</td><td>1</td><td>GND / C</td><td>Sim</td></tr><tr><th scope="row">VP (alimentação 5 a 24 V CC)</th><td>7</td><td>2</td><td>—</td><td>Recomendado</td></tr><tr><th scope="row">PMC (seleção de porta)</th><td>3</td><td>3</td><td>—</td><td>Opcional</td></tr></tbody></table></div><p class="part__text">Cuidado com os nomes A e B: a especificação usa D0 e D1, e os fabricantes trocam A e B entre si. Sempre confirme no manual do equipamento. Inversores e CLPs da Schneider seguem a pinagem RJ45 acima, com D1 no pino 4, D0 no 5 e Common no 8.</p><p class="caption cmp-source">Fontes: [21], [30], [33].</p>
+  </div>
+</div>
         </div>
 
         <h3 class="subtitle">Interface elétrica e transmissão de sinais</h3>
@@ -895,6 +907,24 @@
 <p class="part__text">A transmissão diferencial com par trançado rejeita ruído de modo comum. Recomenda-se blindagem aterrada em um único ponto, transceptores com isolação galvânica e protetores de surto em longas distâncias. Não há perfil próprio para segurança intrínseca; em áreas classificadas usam-se barreiras ou equipamentos com outros tipos de proteção.</p>
   </div>
 </div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-248"><span class="acc__title">Half-duplex e comparação com o RS-232</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-248" hidden>
+<p class="part__text">No Modbus RTU padrão, o mesmo par (D0/D1) serve para enviar e receber, mais o condutor comum. Por isso só um equipamento transmite por vez: os outros deixam o transmissor em alta impedância. A versão a 4 fios (full-duplex) existe, mas é opcional.</p><div class="dt-wrap"><table class="dt dt--wide"><thead><tr><th scope="col">Característica</th><th scope="col">RS-485</th><th scope="col">RS-232</th></tr></thead><tbody><tr><th scope="row">Tipo de sinal</th><td>Diferencial (diferença entre D1 e D0)</td><td>Referenciado ao terra (single-ended)</td></tr><tr><th scope="row">Níveis</th><td>Transmissor de ±1,5 V a ±5 V; receptor detecta a partir de ±200 mV</td><td>Nível 1 de −3 V a −15 V; nível 0 de +3 V a +15 V</td></tr><tr><th scope="row">Ligação</th><td>Multiponto, até 32 cargas por segmento</td><td>Ponto a ponto (2 equipamentos)</td></tr><tr><th scope="row">Distância típica</th><td>Até cerca de 1 200 m em taxas baixas</td><td>Menos de 20 m</td></tr><tr><th scope="row">Imunidade a ruído</th><td>Alta</td><td>Baixa</td></tr></tbody></table></div><p class="caption cmp-source">Fontes: [21], [32], [33].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-249"><span class="acc__title">Terminação e polarização (fail-safe)</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-249" hidden>
+<p class="part__text"><strong>Terminação.</strong> Um resistor em cada ponta do tronco, ligado entre D0 e D1, absorve o sinal e evita reflexões. Na prática usa-se 120 Ω, igual à impedância do cabo. A especificação Modbus cita 150 Ω, ou 120 Ω em série com um capacitor de 1 nF quando há polarização. Nunca coloque mais de dois terminadores, nem em uma derivação.</p><p class="part__text"><strong>Polarização.</strong> Com o barramento ocioso, nenhum transmissor está ativo e as linhas ficariam “flutuando”. Um resistor de 450 a 650 Ω puxa D1 para 5 V e outro puxa D0 para o comum. Assim, o repouso tem um nível lógico definido. Ela é feita num único ponto, em geral no mestre, e reduz em 4 o número máximo de equipamentos.</p><p class="caption cmp-source">Fontes: [21], [30].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-250"><span class="acc__title">Aterramento e laços de terra</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-250" hidden>
+<p class="part__text">O comum deve ser ligado ao terra de proteção em um só ponto do barramento, em geral no mestre. A blindagem também é aterrada em uma só ponta. Aterrar em vários pontos cria um laço de terra (ground loop): correntes circulam pela malha e induzem ruído. Em ambientes com muita interferência eletromagnética (EMI), use transceptores com isolação galvânica.</p><p class="caption cmp-source">Fontes: [21], [30].</p>
+  </div>
+</div>
         </div>
 
         <h3 class="subtitle">Protocolo de enlace e acesso ao meio</h3>
@@ -910,6 +940,12 @@
   <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-70"><span class="acc__title">Estrutura do quadro</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
   <div class="acc__panel" id="acc-70" hidden>
 <p class="part__text">Intervalo de silêncio de no mínimo 3,5 tempos de caractere para delimitar o início e o fim; endereço do escravo (1 byte); código de função (1 byte, por exemplo 03 = leitura de registradores, 06 = escrita de registrador); dados (0 a 252 bytes); e CRC-16 (2 bytes, polinômio 0xA001, byte menos significativo primeiro). O quadro tem no máximo 256 bytes.</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-251"><span class="acc__title">Sincronismo: t3.5 e t1.5</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-251" hidden>
+<p class="part__text">O RTU transmite em binário puro: cada byte vai como um caractere de 11 bits (início, 8 dados, paridade, parada). Como não há caractere de início ou fim, o quadro é delimitado só pelo tempo de silêncio na linha.</p><ul class="part__list"><li><strong>t3.5:</strong> pelo menos 3,5 tempos de caractere de silêncio antes e depois de cada quadro.</li><li><strong>t1.5:</strong> dentro de um quadro, o intervalo entre dois bytes não pode passar de 1,5 tempo de caractere. Se passar, o receptor descarta o quadro incompleto.</li></ul><p class="part__text">Até 19 200 bit/s os dois tempos devem ser respeitados à risca. Acima disso, a especificação recomenda valores fixos: 750 µs para o t1.5 e 1,75 ms para o t3.5.</p><div class="dt-wrap"><table class="dt"><thead><tr><th scope="col">Taxa (bit/s)</th><th scope="col">1 caractere</th><th scope="col">t1.5</th><th scope="col">t3.5</th></tr></thead><tbody><tr><th scope="row">9 600</th><td>1,15 ms</td><td>1,72 ms</td><td>4,01 ms</td></tr><tr><th scope="row">19 200</th><td>0,57 ms</td><td>0,86 ms</td><td>2,01 ms</td></tr><tr><th scope="row">38 400</th><td>0,29 ms</td><td>0,75 ms (fixo)</td><td>1,75 ms (fixo)</td></tr><tr><th scope="row">115 200</th><td>0,10 ms</td><td>0,75 ms (fixo)</td><td>1,75 ms (fixo)</td></tr></tbody></table></div><p class="part__text">Cálculo: tempo de 1 caractere = 11 bits ÷ taxa. A 9 600 bit/s: 11 ÷ 9 600 = 1,146 ms, e t3.5 = 3,5 × 1,146 = 4,01 ms.</p><p class="caption cmp-source">Fontes: [21].</p>
   </div>
 </div>
         </div>
@@ -936,9 +972,119 @@
   </div>
 </div>
 <div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-252"><span class="acc__title">Timeouts e retries</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-252" hidden>
+<p class="part__text">Na varredura (polling), o mestre pergunta a um escravo, espera a resposta e só então passa ao próximo. Se o escravo não responde dentro do timeout, o mestre pode repetir o pedido algumas vezes (retries) antes de marcar falha de comunicação. Cada escravo mudo custa, então, o timeout multiplicado pelo número de tentativas, e esse tempo se soma ao ciclo de todos os outros. Por isso, um único equipamento com defeito deixa a varredura inteira mais lenta. Em difusão (endereço 0) não há resposta, e o mestre só espera um tempo fixo antes de enviar o próximo pedido.</p><p class="caption cmp-source">Fontes: [21].</p>
+  </div>
+</div>
+<div class="acc__item">
   <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-74"><span class="acc__title">Nível na pirâmide da automação</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
   <div class="acc__panel" id="acc-74" hidden>
 <p class="part__text">Campo e controle: medidores de energia, inversores, controladores de temperatura e integração de equipamentos com CLPs e sistemas SCADA.</p>
+  </div>
+</div>
+        </div>
+
+        <h3 class="subtitle">Camada de aplicação: modelo de dados, funções e exceções</h3>
+        <div class="acc">
+<div class="acc__tools"><button class="acc__all" type="button">Abrir todos</button></div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="true" aria-controls="acc-253"><span class="acc__title">Mapa de memória: as quatro tabelas</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-253">
+<p class="part__text">O Modbus organiza os dados do escravo em quatro tabelas independentes. Cada uma pode ter até 65 536 itens, e o mesmo número de endereço pode existir em todas ao mesmo tempo.</p><div class="dt-wrap"><table class="dt dt--wide"><thead><tr><th scope="col">Tabela</th><th scope="col">Tamanho</th><th scope="col">Acesso pelo mestre</th><th scope="col">Uso típico</th><th scope="col">Número lógico (1-based)</th><th scope="col">Endereço no quadro (0-based)</th></tr></thead><tbody><tr><th scope="row">Coils</th><td>1 bit</td><td>Leitura e escrita</td><td>Saídas digitais (relé, contator)</td><td>00001 a 09999</td><td>0x0000 a 0x270E</td></tr><tr><th scope="row">Discrete Inputs</th><td>1 bit</td><td>Somente leitura</td><td>Entradas digitais (fim de curso, alarme)</td><td>10001 a 19999</td><td>0x0000 a 0x270E</td></tr><tr><th scope="row">Input Registers</th><td>16 bits</td><td>Somente leitura</td><td>Medições (temperatura, corrente)</td><td>30001 a 39999</td><td>0x0000 a 0x270E</td></tr><tr><th scope="row">Holding Registers</th><td>16 bits</td><td>Leitura e escrita</td><td>Parâmetros e setpoints</td><td>40001 a 49999</td><td>0x0000 a 0x270E</td></tr></tbody></table></div><p class="caption cmp-source">Fontes: [20].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-254"><span class="acc__title">Endereçamento 0-based e 1-based</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-254" hidden>
+<p class="part__text">Os manuais costumam numerar os itens a partir de 1, com um prefixo que indica a tabela (por exemplo, 40001). Dentro do quadro, porém, o endereço começa em 0 e o prefixo não vai junto: quem diz qual é a tabela é o código de função. Assim, o registrador 40001 é enviado como endereço <span class="hex">0x0000</span> na função 0x03, e o 40108 vira <span class="hex">0x006B</span>. Esse deslocamento de 1 é a causa mais comum de leituras “uma posição ao lado”.</p><p class="caption cmp-source">Fontes: [20].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-255"><span class="acc__title">Valores de 32 bits (inteiros longos e float IEEE 754)</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-255" hidden>
+<p class="part__text">Um registrador tem só 16 bits. Para um valor de 32 bits, usam-se dois registradores seguidos. Dentro de cada registrador, o Modbus manda o byte mais significativo primeiro (big-endian), mas a especificação não define qual dos dois registradores vem primeiro, e cada fabricante escolhe.</p><p class="part__text">Exemplo: o float 25,5 em IEEE 754 é <span class="hex">41 CC 00 00</span> (A = 41, B = CC, C = 00, D = 00).</p><div class="dt-wrap"><table class="dt"><thead><tr><th scope="col">Ordem</th><th scope="col">Registrador 1</th><th scope="col">Registrador 2</th><th scope="col">Nome comum</th></tr></thead><tbody><tr><th scope="row">ABCD</th><td>41CC</td><td>0000</td><td>Big-endian, sem troca</td></tr><tr><th scope="row">CDAB</th><td>0000</td><td>41CC</td><td>Word swap (troca de palavras)</td></tr><tr><th scope="row">BADC</th><td>CC41</td><td>0000</td><td>Byte swap</td></tr><tr><th scope="row">DCBA</th><td>0000</td><td>CC41</td><td>Byte swap + word swap</td></tr></tbody></table></div><p class="part__text">As mais comuns na prática são ABCD e CDAB. Se a leitura der um número absurdo (perto de zero ou gigante), troque a ordem dos registradores no mestre.</p><p class="caption cmp-source">Fontes: [20], [31].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-256"><span class="acc__title">Códigos de função principais</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-256" hidden>
+<div class="dt-wrap"><table class="dt dt--wide"><thead><tr><th scope="col">Código</th><th scope="col">Nome</th><th scope="col">Tabela</th><th scope="col">O que faz</th></tr></thead><tbody><tr><th scope="row">0x01</th><td>Read Coils</td><td>Coils</td><td>Lê o estado de 1 a 2 000 saídas digitais</td></tr><tr><th scope="row">0x02</th><td>Read Discrete Inputs</td><td>Discrete Inputs</td><td>Lê o estado de 1 a 2 000 entradas digitais</td></tr><tr><th scope="row">0x03</th><td>Read Holding Registers</td><td>Holding Registers</td><td>Lê de 1 a 125 registradores</td></tr><tr><th scope="row">0x04</th><td>Read Input Registers</td><td>Input Registers</td><td>Lê de 1 a 125 registradores de medição</td></tr><tr><th scope="row">0x05</th><td>Write Single Coil</td><td>Coils</td><td>Liga (FF00) ou desliga (0000) uma saída</td></tr><tr><th scope="row">0x06</th><td>Write Single Register</td><td>Holding Registers</td><td>Escreve um registrador</td></tr><tr><th scope="row">0x0F (15)</th><td>Write Multiple Coils</td><td>Coils</td><td>Escreve várias saídas de uma vez</td></tr><tr><th scope="row">0x10 (16)</th><td>Write Multiple Registers</td><td>Holding Registers</td><td>Escreve vários registradores de uma vez</td></tr></tbody></table></div><p class="part__text">Não existe função de escrita para Discrete Inputs nem para Input Registers, porque essas tabelas são somente leitura.</p><p class="caption cmp-source">Fontes: [20].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-257"><span class="acc__title">Tratamento de exceções</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-257" hidden>
+<p class="part__text">Quando o escravo recebe um pedido válido (CRC correto) mas não consegue atendê-lo, ele responde com uma exceção: o código de função volta somado a 0x80 (o bit mais alto ligado), e o byte seguinte diz o motivo. Se o CRC estiver errado, o escravo não responde nada, e o mestre só percebe pelo timeout.</p><div class="dt-wrap"><table class="dt"><thead><tr><th scope="col">Código</th><th scope="col">Nome</th><th scope="col">Significado</th></tr></thead><tbody><tr><th scope="row">01</th><td>Função ilegal</td><td>O escravo não implementa esse código de função</td></tr><tr><th scope="row">02</th><td>Endereço de dados ilegal</td><td>O endereço, ou o endereço somado à quantidade, não existe no escravo</td></tr><tr><th scope="row">03</th><td>Valor de dados ilegal</td><td>Um valor do pedido está fora da faixa aceita (por exemplo, quantidade inválida)</td></tr><tr><th scope="row">04</th><td>Falha no dispositivo escravo</td><td>Ocorreu um erro irrecuperável ao executar o pedido</td></tr></tbody></table></div><p class="part__text">Exemplo calculado: o mestre pede a função 0x03 num endereço inexistente do escravo 0x11. A resposta é <span class="hex">11 83 02 C1 34</span>: escravo 11, função 03 + 80 = 83, exceção 02 (endereço ilegal) e CRC <span class="hex">C1 34</span>.</p><p class="caption cmp-source">Fontes: [20], [34].</p>
+  </div>
+</div>
+        </div>
+
+        <h3 class="subtitle">Segurança cibernética</h3>
+        <div class="acc">
+<div class="acc__tools"><button class="acc__all" type="button">Abrir todos</button></div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="true" aria-controls="acc-258"><span class="acc__title">Vulnerabilidades</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-258">
+<p class="part__text">O Modbus RTU foi criado para redes isoladas e não tem nenhum mecanismo de segurança próprio:</p><ul class="part__list"><li><strong>Sem autenticação:</strong> o escravo obedece a qualquer quadro com endereço e CRC corretos, sem saber quem o enviou.</li><li><strong>Sem criptografia:</strong> os dados passam em texto claro, e qualquer um ligado ao par pode ler tudo.</li><li><strong>Sem controle de integridade contra ataques:</strong> o CRC só detecta ruído. Um atacante consegue recalcular o CRC de um quadro alterado.</li></ul><p class="part__text">Na prática, quem tem acesso físico ao barramento (um borne exposto, uma caixa de passagem) pode ligar um conversor USB/RS-485 e injetar comandos, como escrever setpoints com a função 0x06 ou desligar saídas com a 0x05. Também pode se passar pelo mestre ou alterar respostas no caminho (ataque man-in-the-middle). Ao contrário do Modbus TCP, que já tem uma versão com TLS, o Modbus serial ainda não tem um padrão de segurança; em 2026 há uma proposta em discussão na IETF.</p><p class="caption cmp-source">Fontes: [35], [36].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-259"><span class="acc__title">Medidas de mitigação</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-259" hidden>
+<ul class="part__list"><li>Proteger fisicamente o cabeamento: painéis trancados, eletrodutos, sem bornes ou portas RS-485 expostos.</li><li>Isolar o barramento serial: o gateway Modbus TCP/RTU fica atrás de firewall, numa rede de automação separada da rede corporativa.</li><li>Configurar o gateway para aceitar só os mestres e os códigos de função necessários (por exemplo, bloquear escritas vindas da rede).</li><li>Validar faixas de valores no programa do CLP antes de aplicar um setpoint recebido.</li><li>Monitorar o tráfego: escritas fora do horário, endereços novos ou aumento de exceções podem indicar ataque.</li><li>Desativar funções de escrita nos escravos que só precisam ser lidos, quando o equipamento permitir.</li></ul><p class="caption cmp-source">Fontes: [36].</p>
+  </div>
+</div>
+        </div>
+
+        <h3 class="subtitle">Modbus ASCII e comparativo com o RTU</h3>
+        <div class="acc">
+<div class="acc__tools"><button class="acc__all" type="button">Abrir todos</button></div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="true" aria-controls="acc-260"><span class="acc__title">Fundamentos do Modbus ASCII</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-260">
+<p class="part__text">O modo ASCII usa as mesmas funções, os mesmos endereços e o mesmo modelo de dados do RTU. Muda apenas a forma de codificar o quadro na linha:</p><ul class="part__list"><li><strong>Codificação:</strong> cada byte vira dois caracteres ASCII hexadecimais. O byte 0x6B, por exemplo, é enviado como os caracteres ‘6’ (0x36) e ‘B’ (0x42). Cada caractere usa 7 bits de dados.</li><li><strong>Delimitadores:</strong> o quadro começa com dois-pontos <span class="hex">:</span> (0x3A) e termina com CR LF (0x0D 0x0A). Por isso o receptor não depende de tempo de silêncio.</li><li><strong>Tolerância de tempo:</strong> pode haver até 1 s entre caracteres sem erro, o que permite usar modems e rádios com atraso variável.</li><li><strong>LRC:</strong> a verificação é um byte só. Somam-se os bytes da mensagem (endereço, função e dados, antes de virar ASCII), descarta-se o “vai um” acima de 8 bits e toma-se o complemento de dois do resultado. O quadro ASCII tem no máximo 513 caracteres.</li></ul><p class="caption cmp-source">Fontes: [21].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-261"><span class="acc__title">Exemplo calculado: LRC</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-261" hidden>
+<p class="part__text">Mesmo pedido do estudo de caso abaixo:</p><ul class="part__list"><li>Bytes: <span class="hex">11 03 00 6B 00 02</span></li><li>Soma: 0x11 + 0x03 + 0x00 + 0x6B + 0x00 + 0x02 = 0x81</li><li>Complemento de dois: 0x100 − 0x81 = <strong>0x7F</strong> (LRC)</li><li>Quadro ASCII: <span class="hex">:1103006B00027F</span> + CR LF = 17 caracteres</li><li>O mesmo pedido em RTU: <span class="hex">11 03 00 6B 00 02 B7 47</span> = 8 bytes</li></ul><p class="caption cmp-source">Fontes: [21].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-262"><span class="acc__title">Tabela comparativa RTU × ASCII</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-262" hidden>
+<div class="dt-wrap"><table class="dt dt--wide"><thead><tr><th scope="col">Característica</th><th scope="col">Modbus RTU</th><th scope="col">Modbus ASCII</th></tr></thead><tbody><tr><th scope="row">Codificação</th><td>Binária: 1 byte = 1 caractere de 8 bits</td><td>Hexadecimal em ASCII: 1 byte = 2 caracteres de 7 bits</td></tr><tr><th scope="row">Início do quadro</th><td>Silêncio de 3,5 caracteres</td><td><span class="hex">:</span> (0x3A)</td></tr><tr><th scope="row">Fim do quadro</th><td>Silêncio de 3,5 caracteres</td><td>CR LF (0x0D 0x0A)</td></tr><tr><th scope="row">Intervalo máximo entre caracteres</th><td>1,5 caractere</td><td>1 s</td></tr><tr><th scope="row">Verificação de erro</th><td>CRC-16 (2 bytes)</td><td>LRC (1 byte, 2 caracteres)</td></tr><tr><th scope="row">Tamanho máximo do quadro</th><td>256 bytes</td><td>513 caracteres</td></tr><tr><th scope="row">Tamanho do pedido de exemplo</th><td>8 bytes = 88 bits na linha</td><td>17 caracteres = 170 bits na linha</td></tr><tr><th scope="row">Vazão na mesma taxa</th><td>Cerca de 2 vezes maior</td><td>Cerca de metade</td></tr><tr><th scope="row">Detecção de erros</th><td>Forte: pega rajadas de até 16 bits</td><td>Fraca: erros que se compensam na soma passam</td></tr><tr><th scope="row">Leitura humana</th><td>Precisa de decodificador</td><td>Legível num terminal serial</td></tr><tr><th scope="row">Aplicações</th><td>Padrão da indústria: CLPs, inversores, medidores</td><td>Equipamentos antigos, modems e rádio, depuração</td></tr></tbody></table></div><p class="part__text">Os bits na linha consideram 11 bits por caractere no RTU (início, 8 dados, paridade, parada) e 10 no ASCII (início, 7 dados, paridade, parada). Os dois modos não conversam entre si: todos os equipamentos de um barramento precisam usar o mesmo modo.</p><p class="caption cmp-source">Fontes: [21], [37].</p>
+  </div>
+</div>
+        </div>
+
+        <h3 class="subtitle">Estudo de caso: decodificação de um quadro 0x03</h3>
+        <div class="acc">
+<div class="acc__tools"><button class="acc__all" type="button">Abrir todos</button></div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="true" aria-controls="acc-263"><span class="acc__title">Cenário e requisição do mestre</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-263">
+<p class="part__text">Um CLP (mestre) lê dois Holding Registers de um transmissor de temperatura e umidade com endereço 17 (0x11). No manual do sensor, a temperatura está no registrador 40108 e a umidade no 40109, ambas multiplicadas por 10. Como o quadro usa endereço 0-based, 40108 − 40001 = 107 = <strong>0x006B</strong>.</p><p class="part__text">Quadro completo: <span class="hex">11 03 00 6B 00 02 B7 47</span></p><div class="dt-wrap"><table class="dt"><thead><tr><th scope="col">Byte(s)</th><th scope="col">Campo</th><th scope="col">Significado</th></tr></thead><tbody><tr><th scope="row">11</th><td>Endereço do escravo</td><td>Escravo 17</td></tr><tr><th scope="row">03</th><td>Código de função</td><td>Read Holding Registers</td></tr><tr><th scope="row">00 6B</th><td>Endereço inicial (alto, baixo)</td><td>Registrador 107 (40108 no manual)</td></tr><tr><th scope="row">00 02</th><td>Quantidade (alto, baixo)</td><td>2 registradores</td></tr><tr><th scope="row">B7 47</th><td>CRC-16 (baixo, alto)</td><td>CRC = 0x47B7, enviado com o byte baixo primeiro</td></tr></tbody></table></div>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-264"><span class="acc__title">Resposta do escravo</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-264" hidden>
+<p class="part__text">Quadro completo: <span class="hex">11 03 04 00 E1 01 2C BB 89</span></p><div class="dt-wrap"><table class="dt"><thead><tr><th scope="col">Byte(s)</th><th scope="col">Campo</th><th scope="col">Significado</th></tr></thead><tbody><tr><th scope="row">11</th><td>Endereço do escravo</td><td>Escravo 17 respondendo</td></tr><tr><th scope="row">03</th><td>Código de função</td><td>Igual ao pedido: não houve exceção</td></tr><tr><th scope="row">04</th><td>Contagem de bytes</td><td>4 bytes de dados (2 registradores × 2)</td></tr><tr><th scope="row">00 E1</th><td>Registrador 40108</td><td>0x00E1 = 225 → 22,5 °C</td></tr><tr><th scope="row">01 2C</th><td>Registrador 40109</td><td>0x012C = 300 → 30,0 % de umidade</td></tr><tr><th scope="row">BB 89</th><td>CRC-16 (baixo, alto)</td><td>CRC = 0x89BB</td></tr></tbody></table></div>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-265"><span class="acc__title">Como o CRC-16 é calculado</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-265" hidden>
+<p class="part__text">O CRC do Modbus usa o polinômio 0x8005 na forma refletida, 0xA001, e começa com o registrador em 0xFFFF:</p><ol class="part__list"><li>Carregue o registrador de 16 bits com 0xFFFF.</li><li>Faça XOR do primeiro byte com o byte baixo do registrador.</li><li>Desloque o registrador 1 bit para a direita. Se o bit que saiu era 1, faça XOR com 0xA001.</li><li>Repita o passo 3 até completar 8 deslocamentos.</li><li>Repita os passos 2 a 4 para cada byte seguinte.</li><li>O valor final é o CRC. Envie o byte baixo primeiro e depois o alto (little-endian).</li></ol><div class="dt-wrap"><table class="dt"><caption>Primeiro byte do pedido (0x11), passo a passo</caption><thead><tr><th scope="col">Etapa</th><th scope="col">Bit que saiu</th><th scope="col">Registrador</th></tr></thead><tbody><tr><th scope="row">Início</th><td>—</td><td>FFFF</td></tr><tr><th scope="row">XOR com 0x11</th><td>—</td><td>FFEE</td></tr><tr><th scope="row">Deslocamento 1</th><td>0</td><td>7FF7</td></tr><tr><th scope="row">Deslocamento 2</th><td>1 (XOR A001)</td><td>9FFA</td></tr><tr><th scope="row">Deslocamento 3</th><td>0</td><td>4FFD</td></tr><tr><th scope="row">Deslocamento 4</th><td>1 (XOR A001)</td><td>87FF</td></tr><tr><th scope="row">Deslocamento 5</th><td>1 (XOR A001)</td><td>E3FE</td></tr><tr><th scope="row">Deslocamento 6</th><td>0</td><td>71FF</td></tr><tr><th scope="row">Deslocamento 7</th><td>1 (XOR A001)</td><td>98FE</td></tr><tr><th scope="row">Deslocamento 8</th><td>0</td><td>4C7F</td></tr></tbody></table></div><p class="part__text">Depois de processar os seis bytes (<span class="hex">11 03 00 6B 00 02</span>), o registrador termina em 0x47B7. Por isso o quadro leva <span class="hex">B7 47</span>.</p><p class="caption cmp-source">Fontes: [21].</p>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-266"><span class="acc__title">Validação no receptor</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-266" hidden>
+<p class="part__text">O escravo recalcula o CRC sobre os 6 primeiros bytes e compara com os 2 últimos. Um atalho equivalente: calcular o CRC sobre o quadro inteiro, incluindo os dois bytes de CRC, deve dar <strong>0x0000</strong>. Os dois quadros deste estudo de caso passam no teste. Se um único bit for alterado no caminho, o resultado deixa de ser zero, o escravo descarta o quadro e não responde. O mestre, então, só percebe a falha pelo timeout.</p>
   </div>
 </div>
         </div>
@@ -2770,6 +2916,21 @@
           <li><span class="refs__n">[18]</span><div><p class="refs__t">LUGLI, Alexandre Baratella; SANTOS, Max Mauro Dias. Redes industriais para automação industrial: AS-I, PROFIBUS e PROFINET. São Paulo: Érica, 2010.</p></div></li>
           <li><span class="refs__n">[19]</span><div><p class="refs__t">LUGLI, Alexandre Baratella; SANTOS, Max Mauro Dias. Sistemas fieldbus para automação industrial: DeviceNet, CANopen, SDS e Ethernet. São Paulo: Érica, 2009.</p></div></li>
           <li><span class="refs__n">[29]</span><div><p class="refs__t">TANENBAUM, Andrew S.; FEAMSTER, Nick; WETHERALL, David. Redes de computadores. 6. ed. Porto Alegre: Bookman, 2021.</p></div></li>
+        </ol>
+  </div>
+</div>
+<div class="acc__item">
+  <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-267"><span class="acc__title">Fontes complementares (Modbus RTU)</span><span class="acc__count">8</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+  <div class="acc__panel" id="acc-267" hidden>
+<ol class="refs">
+          <li><span class="refs__n">[30]</span><div><p class="refs__t">CHIPKIN AUTOMATION SYSTEMS. Modbus RS-485 physical layer wiring and termination reference. [S. l.]: Chipkin, [2025]. Disponível em: https://docs.chipkin.com/articles/modbus-rs485-physical-layer-wiring-and-termination-reference/. Acesso em: 7 dez. 2026.</p></div></li>
+          <li><span class="refs__n">[31]</span><div><p class="refs__t">CHIPKIN AUTOMATION SYSTEMS. Modbus data types byte order reference. [S. l.]: Chipkin, [2025]. Disponível em: https://docs.chipkin.com/articles/modbus-data-types-byte-order-reference/. Acesso em: 7 dez. 2026.</p></div></li>
+          <li><span class="refs__n">[32]</span><div><p class="refs__t">TEXAS INSTRUMENTS. RS-232 interface overview (SLLA607). Dallas: TI, [2023]. Disponível em: https://www.ti.com/lit/SLLA607. Acesso em: 7 dez. 2026.</p></div></li>
+          <li><span class="refs__n">[33]</span><div><p class="refs__t">SCHNEIDER ELECTRIC. Wiring of RS485 communications networks (FA221785). Rueil-Malmaison: Schneider Electric, [2022]. Disponível em: https://www.se.com/be/en/faqs/FA221785/. Acesso em: 7 dez. 2026.</p></div></li>
+          <li><span class="refs__n">[34]</span><div><p class="refs__t">SCHNEIDER ELECTRIC. PacT Series: Modbus communication guide (DOCA0384EN). Rueil-Malmaison: Schneider Electric, [2023]. Disponível em: https://www.productinfo.schneider-electric.com/pact_modbusguide/. Acesso em: 7 dez. 2026.</p></div></li>
+          <li><span class="refs__n">[35]</span><div><p class="refs__t">LIU, D. et al. Security protocol for Modbus serial link. Internet-Draft draft-liu-iotops-modbus-seriallink-sec-spec-07. [S. l.]: IETF, ago. 2026. Disponível em: https://datatracker.ietf.org/doc/html/draft-liu-iotops-modbus-seriallink-sec-spec. Acesso em: 7 dez. 2026.</p></div></li>
+          <li><span class="refs__n">[36]</span><div><p class="refs__t">HOFFMAN, M. Vulnerabilities on the wire: mitigations for insecure ICS device communication. [S. l.]: SANS Institute, 2020. Disponível em: https://www.giac.org/paper/grid/435/vulnerabilities-wire-mitigations-insecure-ics-device-communication/144610. Acesso em: 7 dez. 2026.</p></div></li>
+          <li><span class="refs__n">[37]</span><div><p class="refs__t">ADVANTECH. Modbus overview. [S. l.]: Advantech, [s. d.]. Disponível em: https://www.advantech.com/resources/white-papers/9471c18c-6a2a-4726-8f54-c1adacc7c916. Acesso em: 7 dez. 2026.</p></div></li>
         </ol>
   </div>
 </div>

@@ -66,3 +66,30 @@
 
 /* Contatos: só dois cartões */
 @media (min-width: 768px) { .contacts { grid-template-columns: repeat(2, 1fr); } }
+
+/* Tabelas de dados dentro das matérias (pinagem, funções, quadros Modbus) */
+.dt-wrap { margin: 10px 0 12px; overflow-x: auto; border-top: 1.5px solid var(--ink); }
+.dt { width: 100%; border-collapse: collapse; font-family: var(--font-sans); }
+.dt caption {
+  caption-side: top; text-align: left; padding: 0 0 8px;
+  font: 700 11px/1.2 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+}
+.dt thead th {
+  text-align: left; vertical-align: bottom; padding: 9px 10px 7px 0; border-bottom: 1px solid var(--line);
+  font: 500 10px/1.2 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft);
+}
+.dt td, .dt tbody th {
+  padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left;
+  font-size: 13px; line-height: 1.35; color: var(--ink-soft); font-weight: 400;
+}
+.dt tbody th { color: var(--ink); font-weight: 600; }
+.dt--wide { min-width: 560px; }
+
+/* Bytes em hexadecimal */
+.hex {
+  font: 500 .92em/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  background: var(--c-sand); color: var(--ink); padding: 2px 5px; white-space: nowrap;
+}
+.part__list { margin: 0 0 8px; padding-left: 20px; font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+.part__list li { margin-bottom: 4px; }
+.part__list strong { color: var(--ink); }
