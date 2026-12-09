@@ -24,3 +24,6 @@ js/accordion.js  js/pyramid.js  js/menu.js
 assets/img/      ilustrações SVG de cada matéria (ver LEIA-ME.txt)
 ```
 
+##Link do video
+
+https://youtu.be/F7q0HaEFFGg
